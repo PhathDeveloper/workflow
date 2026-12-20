@@ -1,16 +1,17 @@
-﻿name: Build and Test
+name: Build and Test
 
 on:
-push:
-branches: [ "main" ]
+  push:
+    branches:
+      - main
 
 jobs:
-build:
-runs-on: ubuntu-latest
-steps:
-  - uses: actions/checkout@v4
-  - name: Verify static files
-    run: |
-      test -f index.html
-      test -f me1.ico
-      echo "Build and Test passed"
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify files
+        run: |
+          test -f index.html
+          test -f me1.ico
+          echo "OK"
